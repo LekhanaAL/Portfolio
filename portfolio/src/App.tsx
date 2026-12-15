@@ -82,14 +82,87 @@ const projects: Project[] = [
   }
 ];
 
-const skills = {
-  languages: ['C', 'Java', 'Python', 'SQL', 'TypeScript', 'JavaScript'],
-  web: ['React', 'Next.js', 'Tailwind CSS', 'Chakra UI', 'Mapbox GL JS'],
-  backend: ['FastAPI', 'Gin', 'Docker', 'PostgreSQL', 'MongoDB'],
-  ai: ['TensorFlow', 'Keras', 'OpenCV', 'LangChain', 'ChromaDB'],
-  devops: ['Docker', 'Prometheus', 'Grafana', 'NATS', 'Vercel'],
-  tools: ['Git', 'GitHub', 'PeerJS', 'Supabase']
+// Public repositories that back the skills below.
+const REPOS = {
+  deepwaternet: { label: 'DeepWaterNet', url: 'https://github.com/LekhanaAL/FYP' },
+  har: { label: 'Activity recognition', url: 'https://github.com/Lekhanaal1/DL-Project' },
+  fmri: { label: 'fMRI classification', url: 'https://github.com/Lekhanaal1/ALFF-Under-Bindya-mam-' },
+  policy: { label: 'MIT Policy Hackathon', url: 'https://github.com/Lekhanaal1/MITPolicyHackathon2025-InternetPolicy-Reform-Rangers' },
+  yas: { label: 'YAS Connect', url: 'https://github.com/LekhanaAL/yas-connect' },
+  portfolio: { label: 'This site', url: 'https://github.com/LekhanaAL/Portfolio' },
 };
+
+type Evidence = { label: string; url: string };
+type Skill = {
+  name: string;
+  // Public code that shows the skill.
+  repos?: Evidence[];
+};
+
+// Matches the Technical Skills section of my CV. Skills with public code link to it.
+const skillGroups: { title: string; skills: Skill[] }[] = [
+  {
+    title: 'ML / Vision',
+    skills: [
+      { name: 'TensorFlow / Keras', repos: [REPOS.deepwaternet, REPOS.har, REPOS.fmri] },
+      { name: 'scikit-learn', repos: [REPOS.fmri, REPOS.har] },
+      { name: 'RNNs (LSTM / GRU)', repos: [REPOS.har] },
+      { name: 'OpenCV', repos: [REPOS.har] },
+      { name: 'MediaPipe', repos: [REPOS.har] },
+      { name: 'PyTorch' },
+      { name: 'YOLO' },
+      { name: 'Object tracking' },
+    ],
+  },
+  {
+    title: 'Edge AI',
+    skills: [
+      { name: 'NVIDIA Jetson' },
+      { name: 'TensorRT' },
+      { name: 'ONNX' },
+      { name: 'GPU profiling' },
+      { name: 'Real-time inference' },
+    ],
+  },
+  {
+    title: 'Backend / Data',
+    skills: [
+      { name: 'Python', repos: [REPOS.deepwaternet, REPOS.fmri, REPOS.policy] },
+      { name: 'FastAPI', repos: [REPOS.deepwaternet] },
+      { name: 'REST APIs', repos: [REPOS.deepwaternet] },
+      { name: 'SQL', repos: [REPOS.deepwaternet] },
+      { name: 'SQLite', repos: [REPOS.deepwaternet] },
+      { name: 'PostgreSQL', repos: [REPOS.yas] },
+      { name: 'pandas / geopandas', repos: [REPOS.policy, REPOS.fmri] },
+      { name: 'Redis' },
+      { name: 'DuckDB' },
+      { name: 'MQTT' },
+    ],
+  },
+  {
+    title: 'Web',
+    skills: [
+      { name: 'TypeScript / JavaScript', repos: [REPOS.portfolio, REPOS.yas, REPOS.deepwaternet] },
+      { name: 'React', repos: [REPOS.portfolio, REPOS.yas, REPOS.deepwaternet] },
+      { name: 'Next.js', repos: [REPOS.yas] },
+      { name: 'Tailwind CSS', repos: [REPOS.portfolio, REPOS.yas] },
+      { name: 'Supabase', repos: [REPOS.yas] },
+    ],
+  },
+  {
+    title: 'Systems / DevOps',
+    skills: [
+      { name: 'GitHub Actions CI', repos: [REPOS.portfolio] },
+      { name: 'Linux' },
+      { name: 'Docker (multi-arch)' },
+      { name: 'systemd' },
+      { name: 'Nginx' },
+      { name: 'pytest' },
+      { name: 'Playwright' },
+      { name: 'AWS' },
+    ],
+  },
+];
 
 const education = [
   {
@@ -359,23 +432,43 @@ function App() {
               Skills
             </h2>
             <p className="text-xl text-neutral-600 dark:text-neutral-300 max-w-3xl mx-auto">
-              Technologies and tools I use to build things
+              What I work with, and where you can see it
             </p>
           </div>
 
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center max-w-3xl mx-auto -mt-8 mb-12">
+            Where a project of mine uses a skill, the link below it goes to the code.
+          </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Object.entries(skills).map(([category, skillList]) => (
-              <div key={category} className="bg-white dark:bg-neutral-900 rounded-2xl p-8 shadow-xl border border-neutral-200 dark:border-neutral-800">
-                <h3 className="text-2xl font-bold mb-6 capitalize text-blue-600 dark:text-blue-400">
-                  {category}
+            {skillGroups.map((group) => (
+              <div key={group.title} className="bg-white dark:bg-neutral-900 rounded-2xl p-6 sm:p-8 shadow-xl border border-neutral-200 dark:border-neutral-800">
+                <h3 className="text-2xl font-bold mb-6 text-blue-600 dark:text-blue-400">
+                  {group.title}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {skillList.map((skill, idx) => (
-                    <span key={idx} className="px-3 py-2 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-lg text-sm font-medium">
-                      {skill}
-                    </span>
+                <ul className="space-y-3">
+                  {group.skills.map((skill) => (
+                    <li key={skill.name}>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-medium text-neutral-800 dark:text-neutral-200">{skill.name}</span>
+                      </div>
+                      {skill.repos && (
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1">
+                          {skill.repos.map((repo) => (
+                            <a
+                              key={repo.url}
+                              href={repo.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                            >
+                              {repo.label} ↗
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
