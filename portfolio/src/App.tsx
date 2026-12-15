@@ -9,10 +9,23 @@ import {
   EyeIcon,
   ArrowTopRightOnSquareIcon
 } from '@heroicons/react/24/outline';
-import avatar from './assets/react.svg';
+type Project = {
+  id: string;
+  title: string;
+  role: string;
+  period: string;
+  type: string;
+  description: string;
+  highlights: string[];
+  tech: string[];
+  color: string;
+  icon: typeof GlobeAltIcon;
+  // Add real URLs here; buttons only appear for links that exist.
+  links?: { demo?: string; source?: string };
+};
 
 // My projects
-const projects = [
+const projects: Project[] = [
   {
     id: 'yas-connect',
     title: 'YAS Connect',
@@ -69,14 +82,87 @@ const projects = [
   }
 ];
 
-const skills = {
-  languages: ['C', 'Java', 'Python', 'SQL', 'TypeScript', 'JavaScript'],
-  web: ['React', 'Next.js', 'Tailwind CSS', 'Chakra UI', 'Mapbox GL JS'],
-  backend: ['FastAPI', 'Gin', 'Docker', 'PostgreSQL', 'MongoDB'],
-  ai: ['TensorFlow', 'Keras', 'OpenCV', 'LangChain', 'ChromaDB'],
-  devops: ['Docker', 'Prometheus', 'Grafana', 'NATS', 'Vercel'],
-  tools: ['Git', 'GitHub', 'PeerJS', 'Supabase']
+// Public repositories that back the skills below.
+const REPOS = {
+  deepwaternet: { label: 'DeepWaterNet', url: 'https://github.com/LekhanaAL/FYP' },
+  har: { label: 'Activity recognition', url: 'https://github.com/Lekhanaal1/DL-Project' },
+  fmri: { label: 'fMRI classification', url: 'https://github.com/Lekhanaal1/ALFF-Under-Bindya-mam-' },
+  policy: { label: 'MIT Policy Hackathon', url: 'https://github.com/Lekhanaal1/MITPolicyHackathon2025-InternetPolicy-Reform-Rangers' },
+  yas: { label: 'YAS Connect', url: 'https://github.com/LekhanaAL/yas-connect' },
+  portfolio: { label: 'This site', url: 'https://github.com/LekhanaAL/Portfolio' },
 };
+
+type Evidence = { label: string; url: string };
+type Skill = {
+  name: string;
+  // Public code that shows the skill.
+  repos?: Evidence[];
+};
+
+// Matches the Technical Skills section of my CV. Skills with public code link to it.
+const skillGroups: { title: string; skills: Skill[] }[] = [
+  {
+    title: 'ML / Vision',
+    skills: [
+      { name: 'TensorFlow / Keras', repos: [REPOS.deepwaternet, REPOS.har, REPOS.fmri] },
+      { name: 'scikit-learn', repos: [REPOS.fmri, REPOS.har] },
+      { name: 'RNNs (LSTM / GRU)', repos: [REPOS.har] },
+      { name: 'OpenCV', repos: [REPOS.har] },
+      { name: 'MediaPipe', repos: [REPOS.har] },
+      { name: 'PyTorch' },
+      { name: 'YOLO' },
+      { name: 'Object tracking' },
+    ],
+  },
+  {
+    title: 'Edge AI',
+    skills: [
+      { name: 'NVIDIA Jetson' },
+      { name: 'TensorRT' },
+      { name: 'ONNX' },
+      { name: 'GPU profiling' },
+      { name: 'Real-time inference' },
+    ],
+  },
+  {
+    title: 'Backend / Data',
+    skills: [
+      { name: 'Python', repos: [REPOS.deepwaternet, REPOS.fmri, REPOS.policy] },
+      { name: 'FastAPI', repos: [REPOS.deepwaternet] },
+      { name: 'REST APIs', repos: [REPOS.deepwaternet] },
+      { name: 'SQL', repos: [REPOS.deepwaternet] },
+      { name: 'SQLite', repos: [REPOS.deepwaternet] },
+      { name: 'PostgreSQL', repos: [REPOS.yas] },
+      { name: 'pandas / geopandas', repos: [REPOS.policy, REPOS.fmri] },
+      { name: 'Redis' },
+      { name: 'DuckDB' },
+      { name: 'MQTT' },
+    ],
+  },
+  {
+    title: 'Web',
+    skills: [
+      { name: 'TypeScript / JavaScript', repos: [REPOS.portfolio, REPOS.yas, REPOS.deepwaternet] },
+      { name: 'React', repos: [REPOS.portfolio, REPOS.yas, REPOS.deepwaternet] },
+      { name: 'Next.js', repos: [REPOS.yas] },
+      { name: 'Tailwind CSS', repos: [REPOS.portfolio, REPOS.yas] },
+      { name: 'Supabase', repos: [REPOS.yas] },
+    ],
+  },
+  {
+    title: 'Systems / DevOps',
+    skills: [
+      { name: 'GitHub Actions CI', repos: [REPOS.portfolio] },
+      { name: 'Linux' },
+      { name: 'Docker (multi-arch)' },
+      { name: 'systemd' },
+      { name: 'Nginx' },
+      { name: 'pytest' },
+      { name: 'Playwright' },
+      { name: 'AWS' },
+    ],
+  },
+];
 
 const education = [
   {
@@ -111,21 +197,23 @@ const achievements = [
 
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') === 'dark';
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) return saved === 'dark';
+    } catch {
+      // Storage can be unavailable (e.g. private mode); fall back to the system setting.
     }
-    return false;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   });
 
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors; the toggle still works for this visit.
     }
   }, [darkMode]);
 
@@ -207,8 +295,11 @@ function App() {
       <section id="hero" className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
-            <div className="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-blue-300 dark:border-blue-700 shadow-2xl mb-8 bg-white/60 dark:bg-neutral-900/60">
-              <img src={avatar} alt="Lekhana A L" className="w-full h-full object-cover" />
+            <div
+              aria-hidden="true"
+              className="w-32 h-32 mx-auto rounded-full border-4 border-blue-300 dark:border-blue-700 shadow-2xl mb-8 bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-4xl font-bold text-white"
+            >
+              LA
             </div>
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 bg-gradient-to-r from-neutral-800 via-blue-700 to-indigo-800 dark:from-neutral-100 dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
               Lekhana A L
@@ -256,22 +347,12 @@ function App() {
                 <div key={project.id} className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-12`}>
                   {/* Project Visual */}
                   <div className={`flex-1 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <div className={`relative group cursor-pointer rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br ${project.color} p-1`}>
+                    <div className={`relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br ${project.color} p-1`}>
                       <div className="bg-white dark:bg-neutral-900 rounded-xl p-8 h-80 flex items-center justify-center">
                         <div className="text-center">
                           <Icon className="w-24 h-24 mx-auto mb-6 text-blue-600 dark:text-blue-400" />
                           <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
                           <p className="text-neutral-600 dark:text-neutral-300">{project.type}</p>
-                        </div>
-                      </div>
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-indigo-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div className="flex gap-4">
-                          <button className="p-3 bg-white/20 backdrop-blur rounded-full hover:bg-white/30 transition">
-                            <EyeIcon className="w-6 h-6 text-white" />
-                          </button>
-                          <button className="p-3 bg-white/20 backdrop-blur rounded-full hover:bg-white/30 transition">
-                            <ArrowTopRightOnSquareIcon className="w-6 h-6 text-white" />
-                          </button>
                         </div>
                       </div>
                     </div>
@@ -318,16 +399,22 @@ function App() {
                         </div>
                       </div>
 
-                      <div className="flex gap-4 pt-4">
-                        <button className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 transform hover:scale-105">
-                          <EyeIcon className="w-5 h-5" />
-                          View Project
-                        </button>
-                        <button className="flex items-center gap-2 px-6 py-3 border border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-300">
-                          <ArrowTopRightOnSquareIcon className="w-5 h-5" />
-                          Source Code
-                        </button>
-                      </div>
+                      {(project.links?.demo || project.links?.source) && (
+                        <div className="flex gap-4 pt-4">
+                          {project.links?.demo && (
+                            <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-300">
+                              <EyeIcon className="w-5 h-5" />
+                              View Project
+                            </a>
+                          )}
+                          {project.links?.source && (
+                            <a href={project.links.source} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 border border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-300">
+                              <ArrowTopRightOnSquareIcon className="w-5 h-5" />
+                              Source Code
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -345,23 +432,43 @@ function App() {
               Skills
             </h2>
             <p className="text-xl text-neutral-600 dark:text-neutral-300 max-w-3xl mx-auto">
-              Technologies and tools I use to build things
+              What I work with, and where you can see it
             </p>
           </div>
 
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center max-w-3xl mx-auto -mt-8 mb-12">
+            Where a project of mine uses a skill, the link below it goes to the code.
+          </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Object.entries(skills).map(([category, skillList]) => (
-              <div key={category} className="bg-white dark:bg-neutral-900 rounded-2xl p-8 shadow-xl border border-neutral-200 dark:border-neutral-800">
-                <h3 className="text-2xl font-bold mb-6 capitalize text-blue-600 dark:text-blue-400">
-                  {category}
+            {skillGroups.map((group) => (
+              <div key={group.title} className="bg-white dark:bg-neutral-900 rounded-2xl p-6 sm:p-8 shadow-xl border border-neutral-200 dark:border-neutral-800">
+                <h3 className="text-2xl font-bold mb-6 text-blue-600 dark:text-blue-400">
+                  {group.title}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {skillList.map((skill, idx) => (
-                    <span key={idx} className="px-3 py-2 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-lg text-sm font-medium">
-                      {skill}
-                    </span>
+                <ul className="space-y-3">
+                  {group.skills.map((skill) => (
+                    <li key={skill.name}>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-medium text-neutral-800 dark:text-neutral-200">{skill.name}</span>
+                      </div>
+                      {skill.repos && (
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1">
+                          {skill.repos.map((repo) => (
+                            <a
+                              key={repo.url}
+                              href={repo.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                            >
+                              {repo.label} ↗
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
@@ -450,7 +557,7 @@ function App() {
             </div>
           </div>
 
-          <div className="flex justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             <a href="https://github.com/Lekhanaal1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-all duration-300">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -480,21 +587,6 @@ function App() {
         </div>
       </footer>
 
-      {/* Smooth scrolling */}
-      <style>{`
-        html {
-          scroll-behavior: smooth;
-        }
-        
-        .animate-fade-in {
-          animation: fadeIn 1.2s cubic-bezier(.4,0,.2,1) both;
-        }
-        
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(40px); }
-          to { opacity: 1; transform: none; }
-        }
-      `}</style>
     </div>
   );
 }

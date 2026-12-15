@@ -1,78 +1,43 @@
 # Portfolio - Lekhana A L
 
-My personal portfolio website built with React, TypeScript, and Tailwind CSS.
+My personal portfolio website, built with React, TypeScript, Tailwind CSS and Vite.
 
 ## About
 
-I'm a software engineer based in Mysuru, India. I build full-stack applications, backend systems, and AI-powered solutions. This portfolio showcases my projects and skills.
+I'm a software engineer based in Mysuru, India. This site showcases my projects, skills and education.
 
-## Tech Stack
+## Tech stack
 
-- **Frontend**: React 19, TypeScript, Tailwind CSS
-- **Icons**: Heroicons
-- **Build Tool**: Vite
-- **Deployment**: GitHub Pages
+- **Frontend:** React 19, TypeScript, Tailwind CSS 4
+- **Icons:** Heroicons
+- **Build tool:** Vite
+- **Hosting:** GitHub Pages, deployed by GitHub Actions
 
-## Projects
+## Run locally
 
-### YAS Connect
-A community platform for devotees with interactive mapping and real-time features. Built with Next.js, TypeScript, Supabase, and Mapbox.
+Requires Node.js 20.19 or newer.
 
-### Dev Pulse
-A microservices-based dashboard for tracking developer workflows. Built with Go, MongoDB, PostgreSQL, and Docker.
-
-### Travel Chatbot
-An intelligent chatbot for travel planning using AI techniques. Built with FastAPI, GPT-3/4, LangChain, and ChromaDB.
-
-## Getting Started
-
-### Prerequisites
-- Node.js (version 18 or higher)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/lekhanaal1/Portfolio.git
+git clone https://github.com/LekhanaAL/Portfolio.git
 cd Portfolio/portfolio
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+Then open http://localhost:5173.
 
 ## Deployment
 
-### GitHub Pages
+Every push to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes the site to GitHub Pages. Pull requests are linted and built but not published.
 
-1. Build the project:
-```bash
-npm run build
-```
+One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The live URL is shown on that page (normally `https://lekhanaal.github.io/Portfolio/`).
 
-2. Deploy:
-```bash
-npm run deploy
-```
+## Editing projects
 
-The site will be available at: `https://lekhanaal1.github.io/Portfolio`
+Projects are defined in the `projects` array at the top of `portfolio/src/App.tsx`. Add `links: { demo: '...', source: '...' }` to a project to show its "View Project" and "Source Code" buttons; projects without links show no buttons.
 
 ## Contact
 
-- **Email**: lekhanaal@gmail.com
-- **LinkedIn**: [lekhana-a-1-6161b722a](https://linkedin.com/in/lekhana-a-1-6161b722a)
-- **GitHub**: [Lekhanaal1](https://github.com/Lekhanaal1)
-- **Portfolio**: [g.dev/Lekhana](https://g.dev/Lekhana)
-
----
-
-Built with React, TypeScript, and Tailwind CSS
+- **Email:** lekhanaal@gmail.com
+- **LinkedIn:** [lekhana-a-1-6161b722a](https://linkedin.com/in/lekhana-a-1-6161b722a)
+- **GitHub:** [Lekhanaal1](https://github.com/Lekhanaal1)
