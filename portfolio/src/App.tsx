@@ -148,18 +148,6 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: 'OpenCV', repos: [REPOS.har] },
       { name: 'MediaPipe', repos: [REPOS.har] },
       { name: 'PyTorch' },
-      { name: 'YOLO' },
-      { name: 'Object tracking' },
-    ],
-  },
-  {
-    title: 'Edge AI',
-    skills: [
-      { name: 'NVIDIA Jetson' },
-      { name: 'TensorRT' },
-      { name: 'ONNX' },
-      { name: 'GPU profiling' },
-      { name: 'Real-time inference' },
     ],
   },
   {
@@ -172,9 +160,6 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: 'SQLite', repos: [REPOS.deepwaternet] },
       { name: 'PostgreSQL', repos: [REPOS.yas] },
       { name: 'pandas / geopandas', repos: [REPOS.policy, REPOS.fmri] },
-      { name: 'Redis' },
-      { name: 'DuckDB' },
-      { name: 'MQTT' },
     ],
   },
   {
@@ -192,7 +177,7 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
     skills: [
       { name: 'GitHub Actions CI', repos: [REPOS.portfolio] },
       { name: 'Linux' },
-      { name: 'Docker (multi-arch)' },
+      { name: 'Docker' },
       { name: 'systemd' },
       { name: 'Nginx' },
       { name: 'pytest' },
@@ -345,7 +330,7 @@ function App() {
               Software Engineer at Lifesigns MedTech
             </p>
             <p className="text-lg text-neutral-500 dark:text-neutral-400 max-w-3xl mx-auto mb-8">
-              I work across deep learning, computer vision, edge AI and backend systems, currently in healthcare
+              I work across deep learning, computer vision and backend systems, currently in healthcare
               technology, taking ML software from development through testing to on-site deployment. My research
               interest is the robustness of vision models under real-world distribution shift.
             </p>
@@ -385,7 +370,7 @@ function App() {
             </div>
             <ul className="mt-6 space-y-2">
               {[
-                'Develop machine-learning and edge-computing software for healthcare applications, across model integration, inference optimization, backend services and deployment',
+                'Develop machine-learning software for healthcare applications, across model integration, backend services and deployment',
                 'Build backend services and data tooling in Python: REST APIs, relational databases, caching and containerized deployment',
                 'Built internal analytics tooling that helps non-technical teams explore operational data',
                 'Own testing and reliability practices: automated test suites, CI, code reviews and structured root-cause analysis across software and hardware',
