@@ -256,7 +256,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'projects', 'skills', 'education', 'contact'];
+      const sections = ['hero', 'experience', 'projects', 'skills', 'education', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -294,7 +294,7 @@ function App() {
               </h2>
             </div>
             <div className="hidden md:flex items-center space-x-8">
-              {['hero', 'projects', 'skills', 'education', 'contact'].map((section) => (
+              {['hero', 'experience', 'projects', 'skills', 'education', 'contact'].map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
@@ -342,11 +342,12 @@ function App() {
               Lekhana A L
             </h1>
             <p className="text-xl md:text-2xl font-medium text-neutral-600 dark:text-neutral-300 mb-4">
-              Software Engineer
+              Software Engineer at Lifesigns MedTech
             </p>
             <p className="text-lg text-neutral-500 dark:text-neutral-400 max-w-3xl mx-auto mb-8">
-              I build software that solves real problems. Currently working on full-stack applications, 
-              backend systems, and AI-powered solutions. Always learning new technologies.
+              I work across deep learning, computer vision, edge AI and backend systems, currently in healthcare
+              technology, taking ML software from development through testing to on-site deployment. My research
+              interest is the robustness of vision models under real-world distribution shift.
             </p>
             <div className="flex flex-wrap gap-3 justify-center mb-8">
               {achievements.map((achievement, idx) => (
@@ -359,6 +360,43 @@ function App() {
               <MapPinIcon className="w-5 h-5" />
               <span>Bengaluru, Karnataka, India</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              Experience
+            </h2>
+          </div>
+          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-8 shadow-lg">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div>
+                <h3 className="text-2xl font-bold">Software Engineer</h3>
+                <p className="text-lg text-blue-700 dark:text-blue-400 font-semibold">Lifesigns MedTech Pvt Ltd</p>
+              </div>
+              <div className="sm:text-right text-neutral-500 dark:text-neutral-400">
+                <p>Nov 2025 – Present</p>
+                <p>Bengaluru, India</p>
+              </div>
+            </div>
+            <ul className="mt-6 space-y-2">
+              {[
+                'Develop machine-learning and edge-computing software for healthcare applications, across model integration, inference optimization, backend services and deployment',
+                'Build backend services and data tooling in Python: REST APIs, relational databases, caching and containerized deployment',
+                'Built internal analytics tooling that helps non-technical teams explore operational data',
+                'Own testing and reliability practices: automated test suites, CI, code reviews and structured root-cause analysis across software and hardware',
+                'Support on-site deployments: device setup, remote administration, documentation and runbooks, and cross-functional troubleshooting',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                  <span className="text-neutral-600 dark:text-neutral-300">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -601,7 +639,7 @@ function App() {
               </svg>
               GitHub
             </a>
-            <a href="https://linkedin.com/in/lekhana-a-1-6161b722a" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-300">
+            <a href="https://linkedin.com/in/lekhana-a-l-6161b722a" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-300">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
               </svg>
