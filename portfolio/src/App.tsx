@@ -27,6 +27,43 @@ type Project = {
 // My projects
 const projects: Project[] = [
   {
+    id: 'alff-fmri',
+    title: 'ALFF fMRI Classification',
+    role: 'Undergraduate Research',
+    period: 'Supervised by Prof. Bindiya A R, JSS STU',
+    type: 'Neuroimaging ML',
+    description: 'Classified two groups from resting-state fMRI using Amplitude of Low-Frequency Fluctuation (ALFF) features: 2,380 samples × 47,636 voxels. Focused on honest, leak-free evaluation in a setting with far more features than samples.',
+    highlights: [
+      'Compared MLP, SVM (RBF, 500 selected voxels), random forest and Naive Bayes models against a majority-class baseline',
+      'Built a repeated stratified cross-validation pipeline with all preprocessing fitted inside each training fold, optional subject grouping and a permutation test',
+      'Validated the pipeline on synthetic data: it recovers a planted signal and stays at chance on pure noise',
+      'Found and fixed a double-scaling bug that invalidated the original comparison table, and diagnosed overfitting in the dense network',
+      'Kept potentially identifiable clinical data out of the public repository; only analysis code is shared'
+    ],
+    tech: ['Python', 'scikit-learn', 'TensorFlow / Keras', 'NumPy', 'pandas'],
+    color: 'from-rose-500 to-fuchsia-600',
+    icon: BeakerIcon,
+    links: { source: 'https://github.com/Lekhanaal1/ALFF-Under-Bindya-mam-' }
+  },
+  {
+    id: 'deepwaternet',
+    title: 'DeepWaterNet',
+    role: 'Deep Learning',
+    period: '2024 – 2025',
+    type: 'Satellite Image Segmentation',
+    description: 'A lightweight segmentation model that maps surface water in 6-band Sentinel-2 satellite imagery, with a web app, API and dashboard around it.',
+    highlights: [
+      'Water IoU of 0.956 on 31 held-out scenes, against 0.832 for the MNDWI index baseline',
+      'MobileNetV2-style encoder with an ASPP decoder, 6.8M parameters',
+      'Beats the baseline on 28 of 31 test scenes, with no acquisition shared between training and test sets',
+      'Served through FastAPI and Flask, with a Streamlit dashboard and a React frontend'
+    ],
+    tech: ['TensorFlow / Keras', 'Python', 'FastAPI', 'Flask', 'Streamlit', 'React'],
+    color: 'from-sky-500 to-cyan-600',
+    icon: EyeIcon,
+    links: { source: 'https://github.com/LekhanaAL/FYP' }
+  },
+  {
     id: 'yas-connect',
     title: 'YAS Connect',
     role: 'Full Stack Developer',
@@ -42,7 +79,8 @@ const projects: Project[] = [
     ],
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Mapbox', 'OpenStreetMap'],
     color: 'from-blue-500 to-indigo-600',
-    icon: GlobeAltIcon
+    icon: GlobeAltIcon,
+    links: { source: 'https://github.com/LekhanaAL/yas-connect' }
   },
   {
     id: 'dev-pulse',
@@ -190,7 +228,6 @@ const education = [
 ];
 
 const achievements = [
-  { label: 'Google Girl Hackathon 2024', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' },
   { label: 'Chief Coordinator, Linux Club', color: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
   { label: '8+ Projects Built', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200' },
 ];
@@ -320,7 +357,7 @@ function App() {
             </div>
             <div className="flex items-center justify-center gap-2 text-neutral-500 dark:text-neutral-400">
               <MapPinIcon className="w-5 h-5" />
-              <span>Mysuru, Karnataka, India</span>
+              <span>Bengaluru, Karnataka, India</span>
             </div>
           </div>
         </div>
@@ -553,7 +590,7 @@ function App() {
             <div className="bg-white dark:bg-neutral-900 rounded-2xl p-8 shadow-xl border border-neutral-200 dark:border-neutral-800">
               <MapPinIcon className="w-12 h-12 mx-auto mb-4 text-blue-600 dark:text-blue-400" />
               <h3 className="text-xl font-semibold mb-2">Location</h3>
-              <p className="text-neutral-600 dark:text-neutral-300">Mysuru, Karnataka, India</p>
+              <p className="text-neutral-600 dark:text-neutral-300">Bengaluru, Karnataka, India</p>
             </div>
           </div>
 
